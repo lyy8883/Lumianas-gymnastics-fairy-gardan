@@ -1078,25 +1078,6 @@ function renderStampCard(){
  document.getElementById('pointsTotal').textContent=gardenExtra.points;
  document.getElementById('earnedTotal').textContent=total;
 }
-function growthLevel(){return Math.min(5,Math.floor(gardenExtra.growth/10))}
-function renderGirl(){
- const level=growthLevel(),faces=['👧🏻','👧🏼🎀','👧🏻🌷','👧🏼🦋','👩🏻✨','👩🏼👑'];
- const stages=['第 1 階段・初來花園 🌱','第 2 階段・花園新朋友 🎀','第 3 階段・星星收藏家 🌷','第 4 階段・花園小主人 🦋','第 5 階段・夢幻造型師 ✨','第 6 階段・極光花園守護者 👑'];
- const next=(level+1)*10,progress=gardenExtra.growth%10;
- document.getElementById('girlFace').textContent=faces[level];
- document.getElementById('girlStage').textContent=stages[level];
- document.getElementById('girlGreeting').textContent=level<2?'你好呀！一起把花園變得更漂亮吧！':level<4?'謝謝你陪我長大！今天也來試試新穿搭吧！':'哇！我們已經成為花園的好夥伴了！';
- document.getElementById('growthValue').textContent=gardenExtra.growth;
- document.getElementById('growthNext').textContent=level>=5?'已達最高階段':next;
- document.getElementById('growthFill').style.width=(level>=5?100:progress*10)+'%';
- const eq=gardenExtra.equipped;
- const decor=getItem(eq.hair),pet=getItem(eq.pets),outfit=getItem(eq.outfits),shoes=getItem(eq.shoes),bag=getItem(eq.bags);
- document.getElementById('girlTopDecor').textContent=(decor?decor.emoji+' ':'')+'🎀 ✨';
- document.getElementById('girlPet').textContent=(pet?pet.emoji+' ':'')+'🐾';
- document.getElementById('girlOutfitSummary').textContent='穿搭：'+[outfit&&outfit.name,shoes&&shoes.name,bag&&bag.name].filter(Boolean).join('・')+' '+(!outfit&&!shoes&&!bag?'花園新手裝':'');
- const equipNames=Object.keys(eq).map(k=>getItem(eq[k])).filter(Boolean).map(x=>x.emoji+' '+x.name);
- document.getElementById('outfitSummary').textContent=equipNames.length?equipNames.join('　｜　'):'還沒有裝備物品，去寶庫試試看吧！';
-}
 function renderFilters(){
  const filters=[{id:'all',label:'🌈 全部 500 件'},...categoryInfo.map(x=>({id:x.id,label:x.label}))];
  document.getElementById('shopFilters').innerHTML=filters.map(x=>'<button class="'+(shopCategory===x.id?'':'alt')+'" data-cat="'+x.id+'">'+x.label+'</button>').join('');
@@ -1128,10 +1109,8 @@ function renderVault(){
   return '<div class="product-card vault-card"><div class="product-icon">'+x.emoji+'</div><div class="vault-info"><b>'+x.name+'</b><p class="muted">'+x.categoryLabel+'｜'+x.desc+'</p>'+(eq?'<span class="status">正在使用 ✓</span>':'')+'</div>'+action+'</div>';
  }).join('')||'<p class="status">這個分類還沒有物品。去商店逛逛，把喜歡的收藏帶回家吧！</p>';
  document.querySelectorAll('[data-feed]').forEach(b=>b.onclick=()=>{const x=getItem(b.dataset.feed),i=gardenExtra.owned.indexOf(b.dataset.feed);if(!x||i<0)return;gardenExtra.owned.splice(i,1);gardenExtra.growth+=x.growth;gardenSave();renderShop();renderVault();});
- document.querySelectorAll('[data-equip]').forEach(b=>b.onclick=()=>{const x=getItem(b.dataset.equip);if(!x||!isOwned(x.id))return;gardenExtra.equipped[x.category]=x.id;gardenSave();renderVault();});
- renderGirl();
-}
-function renderRewards(){renderFilters();renderShop();renderVault();renderGirl();}
+ }
+function renderRewards(){renderStampCard();}
 document.querySelectorAll('[data-award]').forEach(b=>b.onclick=()=>{const amount=({warmup:1,practice:2,cooldown:1,journal:1})[b.dataset.award]||0;const k=(document.getElementById('date').value||new Date().toISOString().slice(0,10))+'|'+b.dataset.award;if(gardenExtra.claimed[k]){document.getElementById('rewardMsg').textContent='這項今天已經領過點數囉！明天再領 🌷';return}gardenExtra.claimed[k]=true;gardenExtra.points+=amount;gardenExtra.earnedTotal+=amount;gardenExtra.cardNo=Math.floor(gardenExtra.earnedTotal/100)+1;gardenSave();renderRewards();document.getElementById('rewardMsg').textContent='領取成功！星星點數 +'+amount+' ⭐ 集點卡已更新！'});
 document.getElementById('shopSearch').oninput=()=>{shopPage=0;renderShop()};
 document.getElementById('shopPrev').onclick=()=>{shopPage=Math.max(0,shopPage-1);renderShop()};
