@@ -126,7 +126,7 @@ nav .tab{flex:0 1 auto;width:auto;min-width:0;min-height:30px;padding:6px 9px;fo
     .vault-card button{font-size:13px;padding:8px}
     @media(max-width:430px){.stamp{font-size:10px;min-height:51px;padding:3px}.stamp-grid{gap:4px}}
   </style>
-  <h2>⭐ 夢幻集點卡・小女孩養成屋</h2>
+  <h2>⭐ 夢幻集點卡</h2>
   <div class="stamp-card">
     <div class="stamp-head"><b>🎟️ 小藍的星星集點卡</b><span>卡號 <span id="stampCardNo">001</span></span></div>
     <p style="margin:6px 0">完成練習、暖身和回顧，就能蓋下星星印章！每累積 10 點蓋 1 格，集滿 10 格就完成一張卡。兌換商品不會拿走已蓋的印章。</p>
@@ -141,8 +141,24 @@ nav .tab{flex:0 1 auto;width:auto;min-width:0;min-height:30px;padding:6px 9px;fo
     <button data-award="journal">📔 寫下今日紀錄 +1</button>
   </div>
   <p id="rewardMsg" class="status">每一點都是努力的小星星！完成活動後記得領取，今天每種活動只能領一次。</p>
-
- class="page hidden"><div class="panel"><h2>📔 每日紀錄</h2><div id="historyList"></div></div></section>
+</section>
+<section id="shop" class="page hidden"><div class="panel">
+  <h2>🛍️ 夢幻商品商店</h2>
+  <p>使用星星點數挑選喜歡的商品。購買成功後，商品會自動放進「我的寶箱」。</p>
+  <h3 id="shopHeading">商品列表｜500 件</h3>
+  <label for="shopSearch">🔎 搜尋商品</label><input id="shopSearch" placeholder="輸入食物、蝴蝶結、鞋子、收藏品……">
+  <div class="shop-filters" id="shopFilters"></div>
+  <p class="muted" id="shopCount"></p>
+  <div id="shopGrid" class="grid"></div>
+  <div class="row"><button class="alt" id="shopPrev">⬅️ 上一頁</button><button id="shopNext">更多商品 ➡️</button></div>
+</div></section>
+<section id="vault" class="page hidden"><div class="panel">
+  <h2>🎁 我的寶箱</h2>
+  <p>這裡只會顯示妳已經購買、收集到的物品。商店和寶箱是分開的。</p>
+  <div class="shop-filters" id="vaultFilters"></div>
+  <div id="ownedGrid" class="grid"></div>
+</div></section>
+<section id="history" class="page hidden"><div class="panel"><h2>📔 每日紀錄</h2><div id="historyList"></div></div></section>
 <section id="report" class="page hidden"><div class="panel"><h2>📈 我的七日成長報告</h2><p>根據網站已儲存的課表與每日回顧，自動整理最近七天。沒有紀錄的日子不會被當成失敗；休息也是訓練的一部分。🌿</p><p class="status" id="reportRange">正在整理……</p><div class="grid" id="reportStats"></div><div class="item"><h3>🌷 這週的練習方向</h3><div id="reportFocus"></div></div><div class="item"><h3>✨ 我值得記下的進步</h3><div id="reportWins"></div></div><div class="item"><h3>🦋 給下一週的小建議</h3><div id="reportAdvice"></div></div><button id="refreshReport">🔄 更新報告</button></div></section>
 <div class="panel"><h3>🦋 安全小提醒</h3><p>高難度翻轉、倒立及極限後彎需要合格教練與合適墊面；有疼痛或不舒服就停止並告訴可信任的大人。</p><p class="muted">瀏覽器資料仍可能因清除網站資料、換裝置或瀏覽器而消失。請定期按「備份紀錄」下載 JSON 檔，必要時用「還原備份」匯回。</p></div>
 </main><script>
