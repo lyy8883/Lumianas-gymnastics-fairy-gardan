@@ -76,7 +76,13 @@ button,.tab{filter:grayscale(1);border-color:#777568!important}
 nav .tab:before{content:"";display:inline-block;width:13px;height:17px;margin-right:5px;vertical-align:middle;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 40'%3E%3Cg fill='%23263b32'%3E%3Ccircle cx='15' cy='5' r='3.5'/%3E%3Cpath d='M12 10 Q8 15 11 20 L5 29 Q3 32 6 34 Q9 35 11 31 L16 24 L21 32 Q23 35 26 33 Q28 31 25 28 L20 19 L18 11Z'/%3E%3C/g%3E%3C/svg%3E")}
 .panel h2:before{content:"";display:inline-block;width:18px;height:22px;margin-right:7px;vertical-align:middle;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 40'%3E%3Cg fill='%23263b32'%3E%3Ccircle cx='15' cy='5' r='3.5'/%3E%3Cpath d='M12 10 Q8 15 11 20 L5 29 Q3 32 6 34 Q9 35 11 31 L16 24 L21 32 Q23 35 26 33 Q28 31 25 28 L20 19 L18 11Z'/%3E%3C/g%3E%3C/svg%3E")}
 .move-silhouette-wrap{background:#eee9dc!important}
-.gym-silhouette{filter:grayscale(1) contrast(1.2)!important}
+.gym-silhouette{width:132px;height:132px;filter:drop-shadow(0 7px 5px rgba(38,59,50,.12))!important;overflow:visible}
+.move-silhouette-wrap{min-height:148px;background:radial-gradient(ellipse at 50% 75%,#e5dfd0 0,rgba(229,223,208,.25) 48%,transparent 72%)!important;border-radius:0!important}
+.move-card-title{color:#263b32!important;letter-spacing:.08em}
+.product-icon{display:flex!important;align-items:center;justify-content:center;min-height:82px;background:transparent!important}
+.product-icon svg{width:66px;height:66px;fill:#263b32;filter:drop-shadow(0 3px 2px rgba(38,59,50,.12))}
+.product-icon svg path,.product-icon svg circle{fill:#263b32}
+
 .sticker-corners{display:none!important}
 .product-icon,.video-emoji{display:none!important}
 </style><div class="sticker-corners" aria-hidden="true"><span></span><span></span><span></span><span></span></div><main>
@@ -339,13 +345,36 @@ $('saveReview').onclick=()=>{D.reviews[today()]=review();save();alert('今天的
 $('tomorrow').onclick=()=>{let r=review();D.reviews[today()]=r;D.plans[next(today())]={items:planFor(r.focus,r.energy,r.feeling),checked:{},extra:'依前一天回顧調整'};save();$('tomorrowPlan').innerHTML='<div class="status"><b> '+next(today())+' 的課表已建立並保存</b><br>'+D.plans[next(today())].items.map(x=>esc(x[0]+' '+x[1]+'：'+x[2])).join('<br>')+'</div>'};
 function gymnastSilhouette(name){
  const n=String(name||'');
- let body='';
- if(/劈|split|一字/.test(n)) body='<circle cx="50" cy="18" r="6"/><path d="M47 25 Q40 31 34 35 L15 39 Q10 40 8 37 Q7 34 12 33 L33 29 L43 25 L50 29 L60 33 L87 35 Q92 36 91 40 Q90 43 85 42 L58 41 L50 36 L43 44 L18 47 Q13 48 12 44 Q11 41 17 40 L40 36Z"/>';
- else if(/倒立|手倒立|handstand/.test(n)) body='<circle cx="50" cy="13" r="6"/><path d="M46 20 L42 37 L28 56 L15 76 Q12 80 9 77 Q7 75 10 71 L26 51 L37 33 L42 21 L35 5 Q33 1 37 0 Q41 -1 43 4 L50 19 L57 4 Q59 0 63 2 Q66 4 63 8 L56 24 L55 40 L69 57 L85 72 Q89 76 85 79 Q82 82 78 78 L61 63 L48 46 L40 60 L26 78 Q23 82 20 79 Q17 76 21 72 L37 52Z"/>';
- else if(/橋|下腰|bridge/.test(n)) body='<circle cx="50" cy="17" r="6"/><path d="M45 23 Q38 25 33 33 L23 48 L10 53 Q6 55 8 59 Q10 63 14 60 L31 54 L44 39 L54 38 L66 51 L83 58 Q88 60 90 56 Q91 52 86 50 L70 43 L60 29 L54 24Z"/>';
- else if(/翻|滾|cartwheel|側手/.test(n)) body='<circle cx="71" cy="18" r="6"/><path d="M65 23 L52 32 L39 43 L27 34 L12 21 Q8 18 5 22 Q3 26 7 29 L25 45 L40 53 L52 43 L60 52 L73 68 L87 80 Q91 83 94 79 Q96 76 92 73 L78 59 L67 44 L78 32 L88 25 Q92 22 89 18 Q86 14 82 18Z"/>';
- else body='<circle cx="50" cy="14" r="6"/><path d="M46 21 Q50 18 54 22 L60 38 L77 47 Q81 49 78 53 Q76 56 72 53 L57 46 L55 66 L67 83 Q70 87 66 89 Q62 91 60 87 L48 72 L39 87 Q37 91 33 88 Q30 86 33 82 L44 65 L42 45 L27 53 Q23 55 21 51 Q20 47 24 45 L41 36Z"/>';
- return '<svg class="gym-silhouette" viewBox="0 0 100 96" role="img" aria-label="'+n+'剪影" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="silhouetteGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#476f63"/><stop offset="1" stop-color="#98729b"/></linearGradient></defs><path d="'+(body.match(/<path d="([^"]+)/)?.[1]||'')+'" fill="url(#silhouetteGradient)"/><circle cx="'+(body.match(/<circle cx="([^"]+)/)?.[1]||'50')+'" cy="'+(body.match(/<circle cx="[^"]+" cy="([^"]+)/)?.[1]||'14')+'" r="6" fill="url(#silhouetteGradient)"/></svg>';
+ let art='';
+ if(/劈|split|一字/.test(n)){
+  art='<circle cx="50" cy="17" r="5.8"/><path d="M48 24 Q44 31 42 38 Q38 43 30 45 L9 48 Q5 49 6 53 Q7 56 12 55 L35 52 Q44 51 50 43 Q56 50 65 51 L88 55 Q93 56 94 52 Q95 48 90 47 L68 43 Q59 41 56 35 L54 25Z" /><path d="M46 27 Q38 21 29 17 Q25 15 23 18 Q21 21 25 24 L42 35 L50 31 L59 20 Q62 16 59 14 Q56 12 53 16Z"/>';
+ }else if(/倒立|手倒立|handstand/.test(n)){
+  art='<circle cx="50" cy="15" r="5.8"/><path d="M47 22 Q42 29 41 38 L35 54 Q33 58 29 63 L13 81 Q10 85 14 87 Q17 89 20 85 L39 66 Q43 62 46 56 L51 43 L57 57 Q59 62 64 67 L79 85 Q82 89 86 86 Q89 83 85 79 L70 60 Q65 55 63 48 L58 29 Q56 23 52 22Z"/><path d="M46 25 Q39 18 30 9 Q27 6 24 9 Q21 12 25 15 L43 34 L50 30 L59 13 Q61 9 58 7 Q55 5 52 9Z"/>';
+ }else if(/橋|下腰|bridge/.test(n)){
+  art='<circle cx="50" cy="14" r="5.8"/><path d="M46 21 Q39 24 35 32 Q30 42 24 49 Q19 55 11 55 Q7 55 7 59 Q8 63 13 62 Q26 61 33 52 L43 39 Q48 34 53 40 L64 54 Q70 62 83 63 Q89 63 91 59 Q91 55 86 55 Q76 55 70 47 L60 31 Q55 22 50 21Z"/><path d="M43 28 Q35 23 28 17 Q24 14 21 18 Q19 21 23 24 L42 38 L51 33 L62 18 Q65 14 61 12 Q58 10 55 14Z"/>';
+ }else if(/翻|滾|cartwheel|側手/.test(n)){
+  art='<circle cx="69" cy="17" r="5.8"/><path d="M64 23 Q57 28 49 35 L37 45 Q31 49 25 44 L10 31 Q6 28 4 32 Q2 35 6 39 L23 54 Q31 61 41 54 L55 43 L63 54 L78 75 Q81 79 85 76 Q89 73 85 69 L70 48 L63 38 L78 29 L91 25 Q96 23 94 19 Q92 15 88 17 L73 22Z"/><path d="M62 27 Q54 18 48 10 Q45 7 42 10 Q39 13 43 17 L57 34Z"/>';
+ }else if(/平衡|木|單腳|單腿/.test(n)){
+  art='<circle cx="51" cy="13" r="5.8"/><path d="M47 21 Q42 27 44 36 L47 49 Q49 55 47 62 L39 83 Q37 88 41 89 Q45 90 47 85 L57 66 Q60 60 58 52 L56 38 L63 48 Q67 52 72 49 L88 40 Q92 38 89 34 Q87 31 83 34 L72 40 L61 26 Q56 20 51 20Z"/><path d="M47 27 Q37 21 28 15 Q24 13 22 17 Q20 20 24 23 L43 36 L51 32Z"/><path d="M49 60 Q42 59 36 55 L20 47 Q16 45 14 49 Q12 53 17 55 L35 66 Q43 70 49 68Z"/>';
+ }else{
+  art='<circle cx="50" cy="13" r="5.8"/><path d="M46 21 Q41 28 44 39 L47 52 Q48 58 43 66 L32 82 Q29 86 33 89 Q37 91 40 86 L53 70 Q58 63 56 54 L54 42 L66 51 Q70 54 74 50 L89 39 Q93 36 90 33 Q87 30 83 33 L71 41 L59 28 Q53 21 50 21Z"/><path d="M46 27 Q37 20 27 18 Q23 17 22 21 Q21 25 26 26 L43 37 L51 33Z"/><path d="M47 57 Q39 56 32 60 L17 69 Q13 72 16 76 Q19 79 23 76 L39 69 L51 68Z"/>';
+ }
+ return '<svg class="gym-silhouette" viewBox="0 0 100 100" role="img" aria-label="'+n+'優雅人體剪影" xmlns="http://www.w3.org/2000/svg"><g fill="#263b32" stroke="#263b32" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">'+art+'</g></svg>';
+}
+function objectSilhouette(category){
+ const shapes={
+  food:'<path d="M50 15 C36 2 19 14 23 31 C9 36 13 59 30 62 C28 82 47 91 60 78 C79 84 92 65 79 51 C91 34 72 17 58 25Z"/><path d="M50 17 Q48 7 57 4 Q66 1 70 8 Q62 10 57 17Z"/>',
+  pets:'<path d="M25 40 Q15 26 23 20 Q32 15 39 32 Q50 25 60 32 Q68 16 77 21 Q86 27 75 42 Q86 55 76 70 Q65 85 50 76 Q35 86 23 71 Q13 56 25 40Z"/><circle cx="42" cy="49" r="3" fill="#f5f1e8"/><circle cx="61" cy="49" r="3" fill="#f5f1e8"/>',
+  shoes:'<path d="M18 57 Q31 53 39 34 L53 42 Q57 57 75 59 Q88 61 87 75 L16 75 Q8 69 18 57Z"/>',
+  bags:'<path d="M25 37 H75 L81 82 H19Z"/><path d="M36 38 Q36 15 50 15 Q64 15 64 38" fill="none" stroke="#263b32" stroke-width="6"/>',
+  outfits:'<path d="M35 18 L45 12 H55 L65 18 L84 34 L72 49 L64 43 L69 83 H31 L36 43 L28 49 L16 34Z"/>',
+  hairstyles:'<path d="M25 76 Q13 58 20 34 Q26 8 51 10 Q78 10 82 39 Q86 59 72 77 L67 52 Q57 38 43 42 L34 62Z"/>',
+  accessories:'<path d="M50 10 L61 36 L89 39 L68 58 L74 87 L50 72 L26 87 L32 58 L11 39 L39 36Z"/>',
+  decor:'<path d="M50 10 Q68 28 83 43 Q68 65 50 87 Q32 65 17 43 Q32 28 50 10Z"/><path d="M50 12 V86" fill="none" stroke="#f5f1e8" stroke-width="2"/>',
+  collectibles:'<path d="M50 8 L62 33 L90 36 L69 55 L75 84 L50 70 L25 84 L31 55 L10 36 L38 33Z"/>'
+ };
+ const d=shapes[category]||'<path d="M50 10 L85 30 V70 L50 90 L15 70 V30Z"/><path d="M50 10 V90 M15 30 L85 70 M85 30 L15 70" fill="none" stroke="#f5f1e8" stroke-width="2"/>';
+ return '<svg viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g fill="#263b32" stroke="#263b32" stroke-linejoin="round">'+d+'</g></svg>';
 }
 function renderMoves(){$('moveList').innerHTML=all().map(m=>{let score=D.ratings[today()+'|'+m[0]]||0;return `<div class="item"><button class="alt" data-m="${esc(m[0])}" style="width:100%;text-align:left;background:linear-gradient(135deg,#fff,#f4fff9 48%,#fff0f7);"><span class="move-silhouette-wrap">${gymnastSilhouette(m[0])}</span><span class="move-card-title">${esc(m[0])}</span><br><small>${esc(m[2])}</small></button><button class="alt" data-rate="${esc(m[0])}" style="width:100%;margin-top:6px"> 今日評分：${score?score+'/5 顆星':'尚未評分'}</button></div>`}).join('');document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>showMove(b.dataset.m));document.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>{showMove(b.dataset.rate);$('detail').querySelector('[data-f="rating"]').click()})}
 function showMove(name){let d=$('detail');d.classList.remove('hidden');let fs=[['practice',' 練法'],['rating',' 每日評分'],['extend',' 延伸動作'],['warmup',' 練習前暖身'],['cooldown',' 練習後收操']];d.innerHTML=`<h2>${esc(name)}</h2><div class="grid">${fs.map(f=>`<button class="alt" data-f="${f[0]}">${f[1]}</button>`).join('')}</div><div id="fc" class="item"><p>選擇上方功能查看內容。</p></div>`;d.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{let c=$('fc'),f=b.dataset.f;if(f==='rating'){let k=today()+'|'+name,n=D.ratings[k]||0;c.innerHTML=`<h3> 每日評分｜${esc(name)}</h3><p>${today()}</p><div class="stars">${[1,2,3,4,5].map(i=>`<button class="${i<=n?'on':''}" data-s="${i}">★</button>`).join('')}</div><p id="st">${n}/5 顆星</p><label>熟練狀態</label><select id="ms"><option>尚在學習</option><option>練習中</option><option>已熟練</option></select><label>今天的心得</label><textarea id="mn">${esc(D.notes[k]||'')}</textarea><button id="sm"> 儲存評分與心得</button>`;c.querySelector('#ms').value=D.statuses[name]||'練習中';c.querySelectorAll('[data-s]').forEach(s=>s.onclick=()=>{n=+s.dataset.s;c.querySelectorAll('[data-s]').forEach(z=>z.classList.toggle('on',+z.dataset.s<=n));$('st').textContent=n+'/5 顆星'});$('sm').onclick=()=>{D.ratings[k]=n;D.notes[k]=$('mn').value;D.statuses[name]=$('ms').value;save();c.insertAdjacentHTML('beforeend','<p class="status">✓ 已儲存</p>')}}else{
@@ -512,7 +541,7 @@ function renderShop(){
  const filtered=shopItems.filter(x=>(shopCategory==='all'||x.category===shopCategory)&&(!query||(x.name+' '+x.desc+' '+x.categoryLabel).toLowerCase().includes(query)));
  const pages=Math.max(1,Math.ceil(filtered.length/30));shopPage=Math.min(shopPage,pages-1);
  document.getElementById('shopCount').textContent='找到 '+filtered.length+' 件商品｜第 '+(shopPage+1)+' / '+pages+' 頁｜商品總數：'+shopItems.length+' 件';
- document.getElementById('shopGrid').innerHTML=filtered.slice(shopPage*30,shopPage*30+30).map(x=>'<div class="product-card"><div class="product-icon">'+x.emoji+'</div><b>'+x.name+'</b><p class="muted">'+x.categoryLabel+'｜'+x.desc+'</p><p> <b>'+x.cost+' 點</b></p>'+(isOwned(x.id)?'<span class="status">已放入寶庫 ✓</span>':'<button data-buy="'+x.id+'" '+(gardenExtra.points<x.cost?'disabled':'')+'> 購買</button>')+'</div>').join('')||'<p class="status">沒有找到符合的商品，試試別的關鍵字吧。</p>';
+ document.getElementById('shopGrid').innerHTML=filtered.slice(shopPage*30,shopPage*30+30).map(x=>'<div class="product-card"><div class="product-icon">'+objectSilhouette(x.category)+'</div><b>'+x.name+'</b><p class="muted">'+x.categoryLabel+'｜'+x.desc+'</p><p> <b>'+x.cost+' 點</b></p>'+(isOwned(x.id)?'<span class="status">已放入寶庫 ✓</span>':'<button data-buy="'+x.id+'" '+(gardenExtra.points<x.cost?'disabled':'')+'> 購買</button>')+'</div>').join('')||'<p class="status">沒有找到符合的商品，試試別的關鍵字吧。</p>';
  document.getElementById('shopPrev').disabled=shopPage<=0;document.getElementById('shopNext').disabled=shopPage>=pages-1;
  document.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const x=getItem(b.dataset.buy);if(!x||isOwned(x.id)||gardenExtra.points<x.cost)return;gardenExtra.points-=x.cost;gardenExtra.owned.push(x.id);gardenSave();renderShop();renderVault();document.getElementById('rewardMsg').textContent='買到「'+x.name+'」啦！已放進我的寶箱 ';});
 }
@@ -520,7 +549,7 @@ function renderVault(){
  const filter=gardenExtra.vaultFilter||'all';
  const items=gardenExtra.owned.map(id=>getItem(id)||({id:id,name:({flower:'花園小花',bow:'星星蝴蝶結',sticker:'極光貼紙',ribbon:'彩帶吊飾',medal:'努力徽章',bottle:'薄荷水壺',leotard:'夢幻體操服',scene:'極光舞台',trophy:'星光獎盃'})[id]||'舊版收藏品',emoji:'',category:'legacy',categoryLabel:'舊版收藏',cost:0,desc:'先前收藏的物品'}));
  const list=items.filter(x=>filter==='all'||x.category===filter);
- document.getElementById('ownedGrid').innerHTML=list.map(x=>'<div class="product-card vault-card"><div class="product-icon">'+x.emoji+'</div><div class="vault-info"><b>'+x.name+'</b><p class="muted">'+x.categoryLabel+'｜'+x.desc+'</p><span class="status">已收藏 ✓</span></div></div>').join('')||'<p class="status">寶箱還是空的，去商店挑選喜歡的收藏吧！</p>';
+ document.getElementById('ownedGrid').innerHTML=list.map(x=>'<div class="product-card vault-card"><div class="product-icon">'+objectSilhouette(x.category)+'</div><div class="vault-info"><b>'+x.name+'</b><p class="muted">'+x.categoryLabel+'｜'+x.desc+'</p><span class="status">已收藏 ✓</span></div></div>').join('')||'<p class="status">寶箱還是空的，去商店挑選喜歡的收藏吧！</p>';
 }
 function renderRewards(){renderStampCard();}
 document.querySelectorAll('[data-award]').forEach(b=>b.onclick=()=>{const amount=({warmup:1,practice:2,cooldown:1,journal:1})[b.dataset.award]||0;const k=(document.getElementById('date').value||new Date().toISOString().slice(0,10))+'|'+b.dataset.award;if(gardenExtra.claimed[k]){document.getElementById('rewardMsg').textContent='這項今天已經領過點數囉！明天再領 ';return}gardenExtra.claimed[k]=true;gardenExtra.points+=amount;gardenExtra.earnedTotal+=amount;gardenExtra.cardNo=Math.floor(gardenExtra.earnedTotal/100)+1;gardenSave();renderRewards();document.getElementById('rewardMsg').textContent='領取成功！星星點數 +'+amount+'  集點卡已更新！'});
