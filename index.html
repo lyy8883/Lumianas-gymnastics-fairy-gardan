@@ -96,7 +96,18 @@ body{background-color:#fff4c4!important;background-image:radial-gradient(ellipse
 #movementAtlas .atlas-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}
 #movementAtlas .atlas-card{background:linear-gradient(160deg,#fff,#fff8fc);border:1px solid #ead8e5;border-radius:18px;padding:8px;text-align:left;color:var(--ink);box-shadow:0 3px 10px #87627a12}
 #movementAtlas .atlas-card:active{transform:scale(.985)}
-#movementAtlas .pose-art{width:100%;aspect-ratio:4/3;display:block;border-radius:13px;background:linear-gradient(145deg,#f6fff9,#fff0f6)}
+#movementAtlas .pose-art{width:100%;aspect-ratio:4/3;min-height:138px;display:block;border-radius:13px;background:linear-gradient(145deg,#f6fff9,#fff0f6)}
+#movementAtlas .atlas-grid{grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:12px}
+#movementAtlas .atlas-card{padding:10px;border-width:1.5px}
+#movementAtlas .atlas-card .pose-art{min-height:142px}
+#movementAtlas .atlas-card strong{font-size:15px;line-height:1.45}
+#movementAtlas .atlas-card small{font-size:12px;line-height:1.45}
+#movementAtlas .atlas-detail .pose-art{max-width:480px;min-height:220px;border:1px solid #eadde8}
+#movementAtlas .pose-explainer{background:linear-gradient(135deg,#fff9df,#f1fff7);border:1px solid #e8d9bd;border-radius:15px;padding:12px;margin:12px 0;line-height:1.7}
+#movementAtlas .pose-explainer b{display:block;color:#8b5d77;margin-bottom:4px}
+#movementAtlas .difficulty-explainer{background:#fff4ed;border:1px solid #f0d6c7;border-radius:15px;padding:11px 13px;margin:10px 0;line-height:1.65}
+#movementAtlas .difficulty-explainer b{color:#a05d48}
+@media(max-width:420px){#movementAtlas .atlas-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#movementAtlas .atlas-card .pose-art{min-height:112px}#movementAtlas .atlas-detail .pose-art{min-height:190px}}
 #movementAtlas .atlas-card strong{display:block;font-size:13px;line-height:1.4;margin:7px 2px 3px}
 #movementAtlas .atlas-card small{display:block;color:#8b788b;font-size:11px}
 #movementAtlas .atlas-pill{display:inline-block;border-radius:30px;background:#e8f5ee;padding:4px 9px;font-size:11px;margin:3px 0}
@@ -735,8 +746,35 @@ function poseSVG(r){const type=r.pose;let shapes={frontsplit:'<path d="M150 98 L
 let limit=36,selected=null,activeTab='practice';
 function visible(){const q=$('atlasSearch').value.trim().toLowerCase(),d=$('atlasDifficulty').value,c=$('atlasCategory').value;return records.filter(r=>(d==='all'||String(r.level)===d)&&(c==='all'||r.cat===c)&&(!q||(r.name+r.muscles+r.cat+r.id).toLowerCase().includes(q))).sort((a,b)=>a.level-b.level||a.base.localeCompare(b.base,'zh-Hant')||a.id.localeCompare(b.id))}
 function drawList(){const a=visible();$('atlasCount').textContent='目前 '+a.length+' 項符合｜目前收錄 '+records.length+' 種獨立動作｜目標 1,500 種｜依五級標準由低至高排列';$('atlasList').innerHTML=a.slice(0,limit).map(r=>'<button class="atlas-card" data-flex="'+r.id+'">'+poseSVG(r)+'<span class="atlas-pill '+(r.level>=4?'hard':'')+'">'+(r.level>=5?'第 5 級・專業級':'第 '+r.level+' 級')+'</span><strong>'+esc(r.name)+'</strong><small>目標：'+esc(r.muscles)+'</small></button>').join('');$('atlasMore').style.display=a.length>limit?'block':'none';document.querySelectorAll('[data-flex]').forEach(b=>b.onclick=()=>openDetail(records.find(r=>r.id===b.dataset.flex)))}
+function poseDescription(r){const m={
+frontsplit:'身體面向正前方，一條腿在身體前面、另一條腿往後伸，兩腿形成前後方向的分腿線。',
+middlesplit:'坐在地面，兩條腿分別往身體左右兩側打開，形成左右方向的分腿線。',
+pancake:'坐姿左右分腿，上半身從髖部向前傾；重點是分腿方向和前傾方向。',
+needle:'站立單腳支撐，另一條腿抬高到頭部上方附近，手臂協助控制腿的位置。這是高階平衡與柔軟度姿勢。',
+scorpion:'站立單腳支撐，另一條腿向後上方彎起，呈現蠍尾般的弧線。這是高階後彎和平衡姿勢。',
+cheststand:'以胸部與上半身支撐呈現深度後彎的姿勢，屬專業級靜態辨識項目。',
+kneelback:'從跪姿呈現身體向後延伸的後彎姿勢，屬高階後彎項目。',
+elbowbridge:'以手肘與腳部支撐、身體形成拱形的後彎姿勢，屬專業級項目。',
+leglift:'站立並抬起一條腿，另一腳支撐身體；重點是軀幹穩定與腿部控制。',
+fold:'坐姿或站姿前屈，身體向腿部方向前傾，主要呈現腿後側活動度。',
+butterfly:'坐姿腳掌相對，兩膝自然向外，呈蝴蝶翅膀的形狀。',
+frog:'趴跪姿勢，兩膝向左右分開，呈現髖部活動姿勢；深度版本需要教練評估。',
+lunge:'前後腳分開的弓步或側向弓步，呈現髖部與腿部的位置關係。',
+quad:'膝蓋彎曲、腳跟靠近臀部方向的大腿前側伸展姿勢。',
+supine:'仰躺在地面進行腿部或髖部活動，背部由地面支撐。',
+calf:'以腳踝和小腿位置為主的伸展或活動姿勢。',
+spine:'以背部自然活動或延伸為主的姿勢。',
+twist:'身體保持穩定，胸口向一側轉動的旋轉姿勢。',
+side:'身體向側邊延伸或活動的姿勢。',
+arm:'手臂與肩關節的活動姿勢。',
+armsup:'手臂向上延伸，重點在肩部活動與身體控制。',
+bridge:'身體呈拱形的橋式姿勢；深度後彎不可自行練習。',
+split:'雙腿向兩側或前後方向伸展的分腿姿勢。',
+chest:'以胸部、肩膀和上背位置為主的姿勢。'
+};return m[r.pose]||'請先看動作名稱與圖示；目前這張圖是簡化姿勢示意，不能代替清楚的真人動作照片。'}
+function difficultyWhy(r){const m={1:'基礎姿勢，主要先認識正確方向、身體位置和舒服的活動範圍。',2:'需要更多髖部或肩部活動度，也要開始控制身體位置。',3:'需要同時控制柔軟度、平衡或身體穩定，不只是把腿伸開。',4:'需要很高的活動度與身體控制，必須由體操教練現場評估和保護。',5:'專業級姿勢，對活動度、力量、平衡和控制要求都很高；圖鑑只供認識，不可在家模仿。'};return m[r.level]||''}
 const tabNames=[['practice','📖 練習重點'],['warm','🌤️ 專屬暖身'],['cool','🌸 專屬收操'],['extend','🌈 延伸動作'],['rating','⭐ 每日評分']];
-function openDetail(r){selected=r;activeTab='practice';$('atlasDetail').hidden=false;$('atlasDetailTop').innerHTML=poseSVG(r)+'<h3>'+esc(r.name)+'</h3><span class="atlas-pill '+(r.level>=4?'hard':'')+'">難度第 '+r.level+' 級'+(r.coach?'｜必須教練指導':'')+'</span><p><b>主要肌群：</b>'+esc(r.muscles)+'</p><p><b>動作家族：</b>'+esc(r.base)+''+'</p>'+(r.coach?'<p class="status">⚠️ 高風險姿勢：僅供認識完成姿勢，不可自行模仿或追求極限幅度。</p>':'<p class="muted">以舒適、穩定、可正常呼吸為原則；不舒服就停止。</p>');$('atlasTabs').innerHTML=tabNames.map(([k,t])=>'<button data-flex-tab="'+k+'" class="'+(k===activeTab?'active':'')+'">'+t+'</button>').join('');document.querySelectorAll('[data-flex-tab]').forEach(b=>b.onclick=()=>{activeTab=b.dataset.flexTab;drawTab()});drawTab();$('atlasDetail').scrollIntoView({behavior:'smooth',block:'start'})}
+function openDetail(r){selected=r;activeTab='practice';$('atlasDetail').hidden=false;$('atlasDetailTop').innerHTML=poseSVG(r)+'<h3>'+esc(r.name)+'</h3><span class="atlas-pill '+(r.level>=4?'hard':'')+'">難度第 '+r.level+' 級'+(r.coach?'｜必須教練指導':'')+'</span><div class="pose-explainer"><b>👀 這個動作是什麼？</b>'+esc(poseDescription(r))+'</div><div class="difficulty-explainer"><b>⭐ 為什麼是第 '+r.level+' 級？</b>'+esc(difficultyWhy(r))+'</div><p><b>主要肌群：</b>'+esc(r.muscles)+'</p>'+(r.coach?'<p class="status">⚠️ 高風險姿勢：僅供認識完成姿勢，不可自行模仿或追求極限幅度。</p>':'<p class="muted">注意：圖示是簡化姿勢示意，不是逐步教學圖。練習只依教練確認過的動作進行。</p>');$('atlasTabs').innerHTML=tabNames.map(([k,t])=>'<button data-flex-tab="'+k+'" class="'+(k===activeTab?'active':'')+'">'+t+'</button>').join('');document.querySelectorAll('[data-flex-tab]').forEach(b=>b.onclick=()=>{activeTab=b.dataset.flexTab;drawTab()});drawTab();$('atlasDetail').scrollIntoView({behavior:'smooth',block:'start'})}
 function plainPractice(t){return String(t)
 .replace(/完成姿勢示意：/g,'姿勢大概是：')
 .replace(/僅供辨識完成姿勢；/g,'這個動作只看示範圖就好，')
@@ -793,6 +831,6 @@ function plainPractice(t){return String(t)
 .replace(/以舒適為限/g,'只做到舒服的程度')
 .replace(/；/g,'；');
 }
-function drawTab(){document.querySelectorAll('[data-flex-tab]').forEach(b=>b.classList.toggle('active',b.dataset.flexTab===activeTab));let r=selected,c=$('atlasCopy');if(activeTab==='rating'){const key=(typeof today==='function'?today():new Date().toISOString().slice(0,10))+'|'+r.id;let n=D.ratings[key]||0;c.innerHTML='<h3>⭐ 今日學習紀錄</h3><p>今天評分重點：舒適度、控制感、是否能自然呼吸，而不是姿勢有多深。</p><div class="stars">'+[1,2,3,4,5].map(i=>'<button data-flex-star="'+i+'" class="'+(i<=n?'on':'')+'">★</button>').join('')+'</div><p id="flexStarText">'+n+'/5 顆星</p><label>今天的感受</label><select id="flexFeeling"><option>舒服且穩定</option><option>有點緊繃，已縮小幅度</option><option>今天只做觀察與休息</option><option>出現不適，已停止</option></select><label>學習筆記</label><textarea id="flexNote">'+esc(D.notes[key]||'')+'</textarea><button id="saveFlexRating">💾 儲存今日紀錄</button>';let val=n;c.querySelectorAll('[data-flex-star]').forEach(b=>b.onclick=()=>{val=+b.dataset.flexStar;c.querySelectorAll('[data-flex-star]').forEach(x=>x.classList.toggle('on',+x.dataset.flexStar<=val));$('flexStarText').textContent=val+'/5 顆星'});$('saveFlexRating').onclick=()=>{D.ratings[key]=val;D.notes[key]='感受：'+$('flexFeeling').value+'｜'+$('flexNote').value;save();$('flexStarText').textContent=val+'/5 顆星｜已儲存 ✓'};return}let map={practice:['📖 練習重點',r.practice],warm:['🌤️ 專屬暖身',r.warm],cool:['🌸 專屬收操',r.cool],extend:['🌈 延伸動作',r.extend]};let [title,body]=map[activeTab];if(activeTab==='practice'){title='📖 怎麼做（白話版）';body=plainPractice(body)}c.innerHTML='<h3>'+title+'</h3><p>'+esc(body)+'</p><p><b>主要用到：</b>'+esc(r.muscles)+'</p>'+(r.coach?'<p class="status">此姿勢需要合格體操教練現場評估與保護；不提供居家練習步驟。</p>':'<p class="muted">提醒：不彈震、不硬壓、不請別人施力；疼痛、麻木或暈眩時停止並告訴家長或教練。</p>')}
+function drawTab(){document.querySelectorAll('[data-flex-tab]').forEach(b=>b.classList.toggle('active',b.dataset.flexTab===activeTab));let r=selected,c=$('atlasCopy');if(activeTab==='rating'){const key=(typeof today==='function'?today():new Date().toISOString().slice(0,10))+'|'+r.id;let n=D.ratings[key]||0;c.innerHTML='<h3>⭐ 今日學習紀錄</h3><p>今天評分重點：舒適度、控制感、是否能自然呼吸，而不是姿勢有多深。</p><div class="stars">'+[1,2,3,4,5].map(i=>'<button data-flex-star="'+i+'" class="'+(i<=n?'on':'')+'">★</button>').join('')+'</div><p id="flexStarText">'+n+'/5 顆星</p><label>今天的感受</label><select id="flexFeeling"><option>舒服且穩定</option><option>有點緊繃，已縮小幅度</option><option>今天只做觀察與休息</option><option>出現不適，已停止</option></select><label>學習筆記</label><textarea id="flexNote">'+esc(D.notes[key]||'')+'</textarea><button id="saveFlexRating">💾 儲存今日紀錄</button>';let val=n;c.querySelectorAll('[data-flex-star]').forEach(b=>b.onclick=()=>{val=+b.dataset.flexStar;c.querySelectorAll('[data-flex-star]').forEach(x=>x.classList.toggle('on',+x.dataset.flexStar<=val));$('flexStarText').textContent=val+'/5 顆星'});$('saveFlexRating').onclick=()=>{D.ratings[key]=val;D.notes[key]='感受：'+$('flexFeeling').value+'｜'+$('flexNote').value;save();$('flexStarText').textContent=val+'/5 顆星｜已儲存 ✓'};return}let map={practice:['📖 練習重點',r.practice],warm:['🌤️ 專屬暖身',r.warm],cool:['🌸 專屬收操',r.cool],extend:['🌈 延伸動作',r.extend]};let [title,body]=map[activeTab];if(activeTab==='practice'){title='📖 怎麼做（白話版）';body=plainPractice(body)}c.innerHTML='<h3>'+title+'</h3><p>'+esc(body)+'</p>'+(activeTab==='practice'?'<div class="pose-explainer"><b>🧩 看圖認動作</b>'+esc(poseDescription(r))+'</div>':'')+'<p><b>主要用到：</b>'+esc(r.muscles)+'</p>'+(r.coach?'<p class="status">此姿勢需要合格體操教練現場評估與保護；不提供居家練習步驟。</p>':'<p class="muted">提醒：不彈震、不硬壓、不請別人施力；疼痛、麻木或暈眩時停止並告訴家長或教練。</p>')}
 $('atlasSearch').oninput=()=>{limit=36;drawList()};$('atlasDifficulty').onchange=()=>{limit=36;drawList()};$('atlasCategory').onchange=()=>{limit=36;drawList()};$('atlasMore').onclick=()=>{limit+=36;drawList()};drawList();window.LumianasFlexAtlas={count:records.length,version:'2.0-static',getAll:()=>records.map(({id,name,cat,level,muscles})=>({id,name,cat,level,muscles}))};})();
 </script></main></html>
