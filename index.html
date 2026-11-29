@@ -473,15 +473,30 @@ function renderFilters(){
  document.getElementById('vaultFilters').innerHTML=vault.map(x=>'<button class="'+(gardenExtra.vaultFilter===x.id?'':'alt')+'" data-vault="'+x.id+'">'+x.label+'</button>').join('');
  document.querySelectorAll('[data-vault]').forEach(b=>b.onclick=()=>{gardenExtra.vaultFilter=b.dataset.vault;gardenSave();renderFilters();renderVault()});
 }
+function showShopNotice(icon,title,message){
+ let modal=document.getElementById('shopNoticeModal');
+ if(!modal){
+  modal=document.createElement('div');modal.id='shopNoticeModal';
+  modal.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(38,27,52,.48);display:flex;align-items:center;justify-content:center;padding:20px;';
+  modal.innerHTML='<div role="dialog" aria-modal="true" style="width:min(340px,100%);background:linear-gradient(145deg,#fff,#fff4fa);border:2px solid #e7cce9;border-radius:24px;padding:24px 20px;text-align:center;box-shadow:0 16px 50px rgba(40,20,50,.25)"><div id="shopNoticeIcon" style="font-size:46px;margin-bottom:8px"></div><h2 id="shopNoticeTitle" style="margin:6px 0 10px;color:#704d79"></h2><p id="shopNoticeMessage" style="line-height:1.7;margin:0 0 18px;color:#594b60"></p><button id="shopNoticeClose" style="min-width:120px;border-radius:14px;padding:10px 22px">知道了</button></div>';
+  document.body.appendChild(modal);
+  modal.addEventListener('click',e=>{if(e.target===modal)modal.remove()});
+  modal.querySelector('#shopNoticeClose').onclick=()=>modal.remove();
+ }
+ modal.querySelector('#shopNoticeIcon').textContent=icon;
+ modal.querySelector('#shopNoticeTitle').textContent=title;
+ modal.querySelector('#shopNoticeMessage').textContent=message;
+ modal.style.display='flex';
+}
 function renderShop(){
  renderStampCard();
  const query=(document.getElementById('shopSearch').value||'').trim().toLowerCase();
  const filtered=shopItems.filter(x=>(shopCategory==='all'||x.category===shopCategory)&&(!query||(x.name+' '+x.desc+' '+x.categoryLabel).toLowerCase().includes(query)));
  const pages=Math.max(1,Math.ceil(filtered.length/30));shopPage=Math.min(shopPage,pages-1);
  document.getElementById('shopCount').textContent='找到 '+filtered.length+' 件商品｜第 '+(shopPage+1)+' / '+pages+' 頁｜商品總數：'+shopItems.length+' 件';
- document.getElementById('shopGrid').innerHTML=filtered.slice(shopPage*30,shopPage*30+30).map(x=>'<div class="product-card"><div class="product-icon">'+x.emoji+'</div><b>'+x.name+'</b><p class="muted">'+x.categoryLabel+'｜'+x.desc+'</p><p>⭐ <b>'+x.cost+' 點</b></p>'+(isOwned(x.id)?'<span class="status">已放入寶庫 ✓</span>':gardenExtra.points>=x.cost?'<p class="status">🎉 點數足夠，可以兌換！</p><button data-buy="'+x.id+'">🛍️ 購買</button>':'<p class="status">還差 '+(x.cost-gardenExtra.points)+' 點 ⭐</p><button data-buy="'+x.id+'" disabled>🛍️ 購買</button>')+'</div>').join('')||'<p class="status">沒有找到符合的商品，試試別的關鍵字吧。</p>';
+ document.getElementById('shopGrid').innerHTML=filtered.slice(shopPage*30,shopPage*30+30).map(x=>'<div class="product-card"><div class="product-icon">'+x.emoji+'</div><b>'+x.name+'</b><p class="muted">'+x.categoryLabel+'｜'+x.desc+'</p><p>⭐ <b>'+x.cost+' 點</b></p>'+(isOwned(x.id)?'<span class="status">已放入寶庫 ✓</span>':gardenExtra.points>=x.cost?'<p class="status">🎉 點數足夠，可以兌換！</p><button data-buy="'+x.id+'">🛍️ 購買</button>':'<p class="status">還差 '+(x.cost-gardenExtra.points)+' 點 ⭐</p><button data-buy="'+x.id+'">🛍️ 購買</button>')+'</div>').join('')||'<p class="status">沒有找到符合的商品，試試別的關鍵字吧。</p>';
  document.getElementById('shopPrev').disabled=shopPage<=0;document.getElementById('shopNext').disabled=shopPage>=pages-1;
- document.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const x=getItem(b.dataset.buy);if(!x||isOwned(x.id)||gardenExtra.points<x.cost)return;gardenExtra.points-=x.cost;gardenExtra.owned.push(x.id);gardenSave();renderShop();renderVault();document.getElementById('rewardMsg').textContent='買到「'+x.name+'」啦！已放進我的寶箱 🎁';});
+ document.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const x=getItem(b.dataset.buy);if(!x||isOwned(x.id))return;if(gardenExtra.points<x.cost){const shortage=x.cost-gardenExtra.points;showShopNotice('⭐','可惜！點數還不夠','這個商品需要 '+x.cost+' 點，你目前有 '+gardenExtra.points+' 點，還差 '+shortage+' 點就能購買囉！');return;}gardenExtra.points-=x.cost;gardenExtra.owned.push(x.id);gardenSave();renderShop();renderVault();document.getElementById('rewardMsg').textContent='恭喜購買成功！';showShopNotice('🎉','恭喜購買成功！','「'+x.name+'」已經放進你的寶箱，快去看看吧！🎁');});
 }
 function renderVault(){
  const filter=gardenExtra.vaultFilter||'all';
