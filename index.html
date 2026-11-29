@@ -156,8 +156,8 @@ nav{background:rgba(250,247,239,.9);border:1px solid #d8cbbd;box-shadow:0 4px 15
     <button data-award="journal">📔 寫下今日紀錄 +1</button>
   </div>
   <p id="rewardMsg" class="status">每一點都是努力的小星星！完成活動後記得領取，今天每種活動只能領一次。</p></section>
-<section id="shop" class="page hidden"><div class="panel"><h2>🛍️ 夢幻商品商店</h2><p>使用星星點數挑選商品，購買後會自動放進「我的寶箱」。</p>  <h3 id="shopHeading">🛍️ 夢幻商品商店｜500 種以上</h3>
-  <p>共有 10 大類、每類 50 件不同商品，共 500 件。商品價格分布在 10、20、30、40、50、60、70、80、90、100 點；買下後會放進寶庫。</p>
+<section id="shop" class="page hidden"><div class="panel"><h2>🛍️ 夢幻商品商店</h2><p>使用星星點數挑選商品，購買後會自動放進「我的寶箱」。</p>  <h3 id="shopHeading">🛍️ 夢幻商品商店｜550 種以上</h3>
+  <p>共有 11 大類、每類 50 件不同商品，共 550 件。商品價格分布在 10、20、30、40、50、60、70、80、90、100 點；買下後會放進寶庫。</p>
   <label for="shopSearch">🔎 搜尋商品</label><input id="shopSearch" placeholder="輸入食物、蝴蝶結、寵物、鞋子……">
   <div class="shop-filters" id="shopFilters"></div>
   <p class="muted" id="shopCount"></p>
@@ -439,7 +439,8 @@ const categoryInfo=[
  {id:'hairstyles',label:'💇 髮型',emoji:'💇',themes:['櫻花','薄荷','星河','珍珠','奶油','月光','莓果','雲朵','極光','蝴蝶'],forms:['雙馬尾造型','長捲髮造型','短波波造型','側編髮造型','丸子頭造型'],costs:[20,30,40,50,60,70,80,90,100,10]},
  {id:'accessories',label:'✨ 配件',emoji:'✨',themes:['星星','櫻花','薄荷','珍珠','月亮','極光','莓果','雲朵','奶油','蝴蝶'],forms:['閃亮項鍊','花朵手環','星光耳飾','珍珠胸針','緞帶腰飾'],costs:[10,20,30,40,50,60,70,80,90,100]},
  {id:'decor',label:'🏡 花園小物',emoji:'🏡',themes:['櫻花','薄荷','星河','珍珠','奶油','月光','莓果','雲朵','極光','蝴蝶'],forms:['迷你花盆','星星夜燈','小花園椅','夢幻鏡子','彩虹音樂盒'],costs:[10,20,30,40,50,60,70,80,90,100]},
- {id:'collectibles',label:'💎 收藏品',emoji:'💎',themes:['星星','櫻花','薄荷','珍珠','月亮','極光','莓果','雲朵','奶油','蝴蝶'],forms:['水晶紀念章','夢幻徽章','星河玻璃球','花朵紀念牌','彩虹收藏盒'],costs:[20,30,40,50,60,70,80,90,100,10]}
+ {id:'collectibles',label:'💎 收藏品',emoji:'💎',themes:['星星','櫻花','薄荷','珍珠','月亮','極光','莓果','雲朵','奶油','蝴蝶'],forms:['水晶紀念章','夢幻徽章','星河玻璃球','花朵紀念牌','彩虹收藏盒'],costs:[20,30,40,50,60,70,80,90,100,10]},
+ {id:'stargaze',label:'🌌 星空收藏',emoji:'🌌',themes:['星塵','銀河','月蝕','流星','北極星','星雲','彗星','月光','宇宙','極光'],forms:['星砂玻璃瓶','星座水晶球','銀河紀念徽章','流星許願瓶','星空音樂盒'],costs:[10,20,30,40,50,60,70,80,90,100]}
 ];
 const shopItems=categoryInfo.flatMap(cat=>cat.themes.flatMap((theme,ti)=>cat.forms.map((form,fi)=>({id:cat.id+'-'+ti+'-'+fi,category:cat.id,categoryLabel:cat.label,name:theme+form,emoji:cat.emoji,cost:cat.costs[(ti+fi)%cat.costs.length],desc:theme+'主題設計',growth:1+(ti+fi)%3}))));
 const categoryMap=Object.fromEntries(categoryInfo.map(x=>[x.id,x]));
@@ -466,7 +467,7 @@ function renderStampCard(){
  document.getElementById('earnedTotal').textContent=total;
 }
 function renderFilters(){
- const filters=[{id:'all',label:'🌈 全部 500 件'},...categoryInfo.map(x=>({id:x.id,label:x.label}))];
+ const filters=[{id:'all',label:'🌈 全部 550 件'},...categoryInfo.map(x=>({id:x.id,label:x.label}))];
  document.getElementById('shopFilters').innerHTML=filters.map(x=>'<button class="'+(shopCategory===x.id?'':'alt')+'" data-cat="'+x.id+'">'+x.label+'</button>').join('');
  document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{shopCategory=b.dataset.cat;shopPage=0;renderFilters();renderShop()});
  const vault=[{id:'all',label:'🧸 全部寶庫'},{id:'food',label:'🍓 可餵食'},{id:'equipped',label:'👗 已裝備'},...categoryInfo.filter(x=>x.id!=='food').map(x=>({id:x.id,label:x.label}))];
